@@ -1,0 +1,22 @@
+{
+  "name": "management-bot-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env src/serve.ts",
+    "test": "node --test tests/",
+    "eval": "node --env-file-if-exists=../.env scripts/eval.ts",
+    "typecheck": "tsc -p .",
+    "smoke": "node --env-file-if-exists=../.env scripts/smoke.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

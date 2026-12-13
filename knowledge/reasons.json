@@ -1,0 +1,23 @@
+{
+  "goal:customers": { "key": "support-assistant", "reason": "You want to answer customer questions faster." },
+  "goal:signals": { "key": "monitoring", "reason": "You want to keep track of market signals." },
+  "goal:train": { "key": "training", "reason": "You want to build AI skills across your team." },
+  "goal:build_apps": { "key": "app-builder", "reason": "You want to build apps and tools faster." },
+  "goal:automate": { "key": "ready-agents", "reason": "You want to hand off repetitive work." },
+  "goal:safe": { "key": "quality-checks", "reason": "You want to be sure your AI is accurate and safe." },
+  "goal:brand": { "key": "white-label", "reason": "You want to offer AI to your own clients." },
+  "goal:strategy": { "key": "advisory", "reason": "You want help deciding where AI fits first." },
+  "approach:advice": { "key": "advisory", "reason": "You'd like to start with expert advice." },
+  "approach:engineers": { "key": "engineering", "reason": "You'd like extra engineers for a while." },
+  "approach:run_it": { "key": "managed-services", "reason": "You'd like someone to run it for you." },
+  "approach:platform": { "key": "platform", "reason": "You'd like a platform your team runs itself." },
+  "approach:brand": { "key": "white-label", "reason": "You want to offer AI to your own clients." },
+  "role:customer_support": { "key": "support-assistant", "reason": "Made for support teams like yours." },
+  "role:hr": { "key": "training", "reason": "Made for HR and learning teams." },
+  "role:cio_cto": { "key": "platform", "reason": "Made for IT teams setting company-wide AI standards." },
+  "industry:software": { "key": "app-builder", "reason": "Made for software teams with more work than engineers." },
+  "industry:it_msp": { "key": "white-label", "reason": "Made for IT service providers and agencies." },
+  "early": { "key": "advisory", "reason": "At your stage, a clear plan saves wasted effort." },
+  "fallback": { "key": "ready-agents", "reason": "Ready-made agents work for any team." },
+  "small_team": { "key": "ready-agents", "reason": "For a team your size, ready-made agents are the quickest win." }
+}

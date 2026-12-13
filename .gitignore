@@ -1,0 +1,15 @@
+# Secrets and local data
+.env
+data/
+
+# Company content: stays on this machine, never committed (see knowledge/README.md)
+knowledge.local/
+demo/src/brand/
+demo/.env.local
+
+# Build output and packages
+node_modules/
+dist/
+
+# Internal planning notes (meeting, colleagues, company repo references)
+notes.local/

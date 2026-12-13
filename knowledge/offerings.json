@@ -1,0 +1,16 @@
+{
+  "source": "Sample placeholder content for the POC. Real copy lives in ../knowledge.local/offerings.json.",
+  "cards": {
+    "advisory": { "title": "Get a clear AI plan", "description": "Senior advisors review where you are and write a short roadmap with the first projects to do." },
+    "engineering": { "title": "Add AI engineers to your team", "description": "Engineers join your team for a while, build on your own data, and hand everything over." },
+    "managed-services": { "title": "Keep your AI running well", "description": "We run your live AI day to day, watching quality and cost and fixing problems." },
+    "support-assistant": { "title": "Faster, consistent support answers", "description": "Answers support questions from your own documents, with a source for every answer." },
+    "monitoring": { "title": "Never miss a market change", "description": "Watches the sources you care about and reports what changed." },
+    "training": { "title": "AI training for every role", "description": "Builds role-based training from your own material, with quizzes and tracking." },
+    "app-builder": { "title": "Ship software faster", "description": "Helps your engineers turn tickets into reviewed code changes." },
+    "quality-checks": { "title": "Know your AI gets it right", "description": "Checks AI answers against standards your experts set, and reports results." },
+    "platform": { "title": "Build your own agents", "description": "One platform to build and run your own knowledge bases and agents." },
+    "white-label": { "title": "AI under your own brand", "description": "Offer AI tools to your clients under your own brand." },
+    "ready-agents": { "title": "AI that hands you finished work", "description": "Agents that deliver finished reports and lists on a schedule." }
+  }
+}

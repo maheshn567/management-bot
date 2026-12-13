@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default neutral palette. A brand file in src/brand/ (gitignored) overrides these when present. */
+:root {
+  --c-paper: 40 20% 97%;
+  --c-ink: 240 6% 10%;
+  --c-accent: 243 75% 59%;          /* accent */
+  --c-muted: 240 4% 40%;
+  --c-label: 240 4% 46%;
+  --c-surface: 0 0% 100%;
+  --c-line: 240 6% 88%;
+  --c-line-soft: 240 6% 92%;
+  --c-track: 240 6% 90%;
+  --c-error: 0 72% 40%;
+  --gradient-button: linear-gradient(90deg, hsl(243 75% 52%) 0%, hsl(262 70% 56%) 100%);
+  --shadow-card: 0 1px 2px hsl(var(--c-ink) / .05), 0 18px 40px -22px hsl(var(--c-ink) / .28);
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--c-paper));
+  color: hsl(var(--c-ink));
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:is(a, button, input, textarea, select):focus-visible { outline: 2px solid hsl(var(--c-accent)); outline-offset: 2px; }

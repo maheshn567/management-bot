@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Getting started", "description": "AI is on the radar, but there's no plan or owner yet." },
+  { "id": 2, "name": "Trying it out", "description": "People are trying AI tools on their own, without much coordination." },
+  { "id": 3, "name": "In real use", "description": "A few use cases are live and useful; the foundations are uneven." },
+  { "id": 4, "name": "Scaling up", "description": "AI is part of how the business runs, with rules and measurement." },
+  { "id": 5, "name": "Built in", "description": "AI is used across the business and keeps improving." }
+]
