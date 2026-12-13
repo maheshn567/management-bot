@@ -48,3 +48,15 @@ test("a local knowledge file overrides the sample", async () => {
   assert.equal(k.services, "REAL COMPANY SERVICES");
   assert.match(k.page, /general visitor guide/); // home.md not overridden → sample
 });
+
+test("every article in knowledge/articles loads by its page id", async () => {
+  const { readdirSync } = await import("node:fs");
+  const dirs = { knowledgeDir: join(import.meta.dirname, "../../knowledge"), localKnowledgeDir: NO_LOCAL };
+  const ids = readdirSync(join(dirs.knowledgeDir, "articles")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
+  assert.ok(ids.includes("intelligent-agents") && ids.includes("uk-ai-playbook-principles"), `ids: ${ids}`);
+  for (const id of ids) {
+    const k = await loadKnowledge(dirs, "article", id);
+    assert.match(k.page, /^# /, `${id} should start with a title`);
+    assert.notEqual(k.page, (await loadKnowledge(dirs, "home", "home")).page, `${id} fell back to home`);
+  }
+});

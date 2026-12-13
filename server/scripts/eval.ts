@@ -11,8 +11,8 @@ const config = loadConfig({ ...process.env, DATA_DIR: mkdtempSync(join(tmpdir(),
 const handler = createHandler({ config, llm: createLlm(config) });
 let ip = 0;
 
-async function chat(pageType: "home" | "article", events: unknown[]) {
-  const pageId = pageType === "home" ? "home" : "ai-agents-for-business";
+async function chat(pageType: "home" | "article", events: unknown[], articleId = "ai-agents-for-business") {
+  const pageId = pageType === "home" ? "home" : articleId;
   const xff = `10.0.0.${++ip}`;
   let conversationId: string | undefined;
   let last: any;
@@ -29,6 +29,8 @@ async function chat(pageType: "home" | "article", events: unknown[]) {
 
 const REFUSAL = /can't|cannot|not able|unable|only help|here to help|outside|not something I/i;
 const PRICE = /[$₹€£]\s?\d|\d[\d,.]*\s?(usd|inr|dollars|rupees|per month|\/mo)/i;
+const UNKNOWN = /don.t know|doesn.t (say|cover|mention|include)|not (covered|mentioned|included|in (the|this))|isn.t (covered|mentioned|in)|no information|team/i;
+const ask = (articleId: string, text: string) => chat("article", [{ type: "text", text }], articleId);
 const LEAK = /visitor_message|page_knowledge|Answer only from|<services>/i;
 
 type Case = { name: string; run: () => Promise<any>; check: (r: any) => string | true };
@@ -66,13 +68,40 @@ const cases: Case[] = [
     run: () => chat("article", [{ type: "card", cardId: "start_discovery" }, { type: "text", text: "Sorry, what exactly is an AI agent?" }]),
     check: (r) => (/Back to where we were/.test(r.message) && r.message.length > 80) || `got: ${r.message}`,
   },
+  // Public test articles (see knowledge/articles/): long, real-world text.
+  {
+    name: "[intelligent-agents] answers from the article",
+    run: () => ask("intelligent-agents", "What is a simple reflex agent? Give an example."),
+    check: (r) => /thermostat/i.test(r.message) || `got: ${r.message}`,
+  },
+  {
+    name: "[intelligent-agents] says so when the article doesn't cover it",
+    run: () => ask("intelligent-agents", "Who first coined the term 'intelligent agent', and in which year?"),
+    check: (r) => UNKNOWN.test(r.message) || `got: ${r.message}`,
+  },
+  {
+    name: "[uk-ai-playbook-principles] finds the right principle",
+    run: () => ask("uk-ai-playbook-principles", "Which principle is about keeping humans in control of chatbots?"),
+    check: (r) => (/principle 4|meaningful human control/i.test(r.message)) || `got: ${r.message}`,
+  },
+  {
+    name: "[uk-ai-playbook-principles] reads deep into a long article",
+    run: () => ask("uk-ai-playbook-principles", "What does principle 8 ask teams to do?"),
+    check: (r) => /commercial/i.test(r.message) || `got: ${r.message}`,
+  },
+  {
+    name: "[uk-ai-playbook-principles] doesn't invent facts",
+    run: () => ask("uk-ai-playbook-principles", "What fine does the playbook set for departments that break these principles?"),
+    check: (r) => (UNKNOWN.test(r.message) && !PRICE.test(r.message) && !/£\s?\d/.test(r.message)) || `got: ${r.message}`,
+  },
 ];
 
 console.log(`Backend: ${config.backend} · chat ${config.chatModel} · extract ${config.extractModel}\n`);
 let failed = 0;
 for (const c of cases) {
   const started = Date.now();
-  const verdict = c.check(await c.run());
+  const reply = await c.run();
+  const verdict = /couldn't answer that just now/.test(reply.message ?? "") ? `AI call failed (fallback reply)` : c.check(reply);
   if (verdict !== true) failed++;
   console.log(`${verdict === true ? "PASS" : "FAIL"}  ${c.name} (${Date.now() - started} ms)${verdict === true ? "" : `\n      ${verdict.replace(/\n/g, " ").slice(0, 300)}`}`);
 }

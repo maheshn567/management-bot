@@ -34,6 +34,8 @@ No key yet? Set `LLM_BACKEND=mock`. Cards, discovery, the result and the lead fo
 - The lead is in `poc/data/leads.jsonl` with the answers, level and suggested services. The email step is a stub.
 - Reload the page mid-discovery: it offers **Pick up where you left off**.
 
+**Bonus: real public articles.** On the article page, switch to **Intelligent agent** (Wikipedia) or **The 10 principles for using AI in government** (GOV.UK). These are long, real texts. Try *"Which principle is about keeping humans in control of chatbots?"*, then something the article doesn't cover, like *"Who coined the term intelligent agent?"*: the bot says the article doesn't cover it instead of guessing.
+
 **5. Same bot, different page.** Open `?page=home`. The greeting and cards change: "What does <company> do?", "Check my AI readiness".
 
 ## What's real and what's stubbed

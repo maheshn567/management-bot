@@ -29,7 +29,7 @@ cd server && npm install && npm start
 # Terminal 2: the demo pages (http://localhost:5173)
 cd demo && npm install && npm run dev
 ```
-Demo pages: `http://localhost:5173/?page=home` and `http://localhost:5173/?page=article`.
+Demo pages: `http://localhost:5173/?page=home` and `http://localhost:5173/?page=article`. The article page has a switch to pick a test article (or open `?page=article&article=<file name without .md>`). Each article starts a new conversation.
 
 ## Make it yours
 | What | Where (not committed) |

@@ -132,3 +132,17 @@ test("after the article summary, the apply-to-my-company card stays available", 
   const r = await send({ type: "card", cardId: "summarize" });
   assert.deepEqual(r.body.cards.map((c: { id: string }) => c.id), ["start_discovery", "talk"]);
 });
+
+test("Q&A calls ask for caching and share one system prompt per page", async () => {
+  const { llm, calls } = spyLlm("answer");
+  const { start } = makeBot(llm);
+  const v1 = await start("article", "ai-agents-for-business", "10.1.1.1");
+  await v1.send({ type: "text", text: "What is an agent?" });
+  await v1.send({ type: "text", text: "And a second question?" });
+  const v2 = await start("article", "ai-agents-for-business", "10.1.1.2");
+  await v2.send({ type: "text", text: "Totally different question" });
+  const qa = calls.filter((c) => c.model.includes("sonnet"));
+  assert.equal(qa.length, 3, `Q&A calls: ${qa.length}`);
+  assert.ok(qa.every((c) => c.cache === true), "every Q&A call asks for caching");
+  assert.ok(qa.every((c) => c.system === qa[0].system), "same system prompt for every visitor on the page");
+});

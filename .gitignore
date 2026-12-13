@@ -13,3 +13,6 @@ dist/
 
 # Internal planning notes (meeting, colleagues, company repo references)
 notes.local/
+
+# Plan-execution scratch
+.superpowers/

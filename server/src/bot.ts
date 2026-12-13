@@ -207,6 +207,8 @@ export async function answer(conv: Conversation, question: string, deps: BotDeps
       messages,
       model: deps.config.chatModel,
       maxTokens: MAX_TOKENS,
+      // The system prompt depends only on the page, so every visitor on it shares one cache entry.
+      cache: true,
     });
     conv.history.push({ role: "user", content: question }, { role: "assistant", content: text });
     conv.qaCount += 1;
